@@ -13,7 +13,9 @@ Deliberately out of scope for the release are:
 - Stable API - we expect further refinement, and potentially fundamental design changes with more research and usage occurs. 
 - Production-ready Usage - some issues may remain post-release, so long as they are not sufficiently large as to interview with goals 2 & 3 above
 
-## Milestones
+# Approach: Iterate Until It's good Enough to Use and Document
+
+# Milestones
 
 There are four major areas with outstanding tasks:
 
