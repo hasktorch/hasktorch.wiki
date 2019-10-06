@@ -25,7 +25,7 @@ There are four major areas with outstanding tasks:
 
 4. Examples, documentation, and other onboarding materials
 
-## Execution Strategy: Iterate Until It's good Enough to Document
+## Execution Strategy: Iterate Until It's Documentation-Worthy
 
 One of the challenges in defining a release path is that implementation goals will require research and usage to define, so it doesn't make sense to define a detailed feature/implementation list up-front. At the same time, we need to be able to define when a milestone is at a completed-enough stage to be marked as release ready. How do we define completion in this context?
 
