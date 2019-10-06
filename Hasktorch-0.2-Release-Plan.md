@@ -25,7 +25,7 @@ There are four major areas with outstanding tasks:
 
 4. Examples, documentation, and other onboarding materials
 
-## Execution Strategy: Iterate Until It's Documentation-Worthy
+## Execution Strategy: Iterate Until Documentation-Worthy
 
 One of the challenges in defining a release path is that implementation goals will require research and usage to define, so it doesn't make sense to define a detailed feature/implementation list up-front. At the same time, we need to be able to define when a milestone is at a completed-enough stage to be marked as release ready. How do we define completion in this context?
 
@@ -35,15 +35,31 @@ Thus tasks pertaining to milestone #4, "Examples, documentation, and other onboa
 
 ## Milestone 1: Library support for typed tensors
 
-Definition of Done: ...
+*Definition of Done*
+
+- Library modules supporting typed tensors implemented
+- Test suite with coverage of library modules implemented
+- Multiple examples available in `examples/` using typed tensors with `README.md` descriptions
+- Introductory tutorials on use of typed tensors walking through several examples
+- Haddock docs for library API
 
 ## Milestone 2: Library support for optimizers
 
-Definition of Done: ...
+*Definition of Done*
+
+- Research different language representations of optimization and converge on interface
+- Library modules supporting optimizer functionality implemented
+- Standard algorithms implemented: SGD, SGD-momentum, Adam, AdamW, RMSProp
+- Test suite with coverage of library modules implemented
+- Multiple examples using the optimizer library interface in `examples/` with `README.md` descriptions
+- Introductory tutorials using the optimizer interface
+- Haddock docs for library API
 
 ## Milestone 3: Improve resource management and GPU support, address any scalability issues
 
-Definition of Done: ...
+Definition of Done:
+
+- Multiple test implementations using medium-scale image and NLP applications 
 
 ## Milestone 4: Examples, documentation, and other onboarding materials
 
