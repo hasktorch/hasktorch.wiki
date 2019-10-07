@@ -35,8 +35,6 @@ Thus tasks pertaining to milestone #4, "Examples, documentation, and other onboa
 
 ## Milestone 1: Library support for typed tensors
 
-*Definition of Done*
-
 - Library modules supporting typed tensors implemented
 - Test suite with coverage of library modules implemented
 - Multiple examples available in `examples/` using typed tensors with `README.md` descriptions
@@ -44,8 +42,6 @@ Thus tasks pertaining to milestone #4, "Examples, documentation, and other onboa
 - Haddock docs for library API
 
 ## Milestone 2: Library support for optimizers
-
-*Definition of Done*
 
 - Research different language representations of optimization and converge on interface
 - Library modules supporting optimizer functionality implemented
@@ -57,10 +53,14 @@ Thus tasks pertaining to milestone #4, "Examples, documentation, and other onboa
 
 ## Milestone 3: Improve resource management and GPU support, address any scalability issues
 
-Definition of Done:
-
 - Multiple test implementations using medium-scale image and NLP applications 
+- Test for failure modes of resource allocation / deallocation on GPUs
+- Address major issues identified in the course of above test implementions
+- Implement, to the extent possible, graceful failures and recovery for gpu operations
+- Implement GPU-supporting versions of select examples
+- Write introductory tutorial on GPU usage
 
 ## Milestone 4: Examples, documentation, and other onboarding materials
 
-Definition of Done: ...
+- Extend examples suite to include canonical neural network examples - MNIST, CIFAR, NLP applications
+- Write introductory materials and API documents for milestones 1-3
