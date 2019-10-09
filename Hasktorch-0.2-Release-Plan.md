@@ -55,7 +55,8 @@ Thus tasks pertaining to milestone #4, "Examples, documentation, and other onboa
 
 - Multiple test implementations using medium-scale image and NLP applications 
 - Test for failure modes of resource allocation / deallocation on GPUs
-- Address major issues identified in the course of above test implementions
+- Address major issues identified in the course of above test implementations
+- Represent cuda devices in type representation of tensors
 - Implement, to the extent possible, graceful failures and recovery for gpu operations
 - Implement GPU-supporting versions of select examples
 - Write introductory tutorial on GPU usage
