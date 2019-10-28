@@ -23,9 +23,11 @@ There are four major areas with outstanding tasks:
 
 3. Improve resource management and GPU support, address any scalability issues
 
-4. Examples, documentation, and other onboarding materials
+4. Stabilize and Converge Typed / Untyped APIs
 
-## Execution Strategy: Iterate Until Documentation-Worthy
+5. Examples, documentation, and other onboarding materials
+
+## Approach: Iterate Until Documentation-Worthy
 
 One of the challenges in defining a release path is that implementation goals will require research and usage to define, so it doesn't make sense to define a detailed feature/implementation list up-front. At the same time, we need to be able to define when a milestone is at a completed-enough stage to be marked as release ready. How do we define completion in this context?
 
