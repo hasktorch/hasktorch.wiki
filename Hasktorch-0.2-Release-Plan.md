@@ -61,7 +61,12 @@ Thus tasks pertaining to milestone #4, "Examples, documentation, and other onboa
 - Implement GPU-supporting versions of select examples
 - Write introductory tutorial on GPU usage
 
-## Milestone 4: Examples, documentation, and other onboarding materials
+## Milestone 4: Stabilize and Converge Typed / Untyped APIs
+
+- Stabilie signatures of high level APIs
+- Converge discrepancies between type and untyped APIs
+
+## Milestone 5: Examples, documentation, and other onboarding materials
 
 - Extend examples suite to include canonical neural network examples - MNIST, CIFAR, NLP applications
 - Write introductory materials and API documents for milestones 1-3
