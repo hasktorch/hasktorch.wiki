@@ -1,12 +1,13 @@
 # Motivation
 
-To debug/monitor Hasktorch's memory allocation, we provide the system using prometheus(dcgm and node-exporter) + grafana.
+To debug/monitor Hasktorch's memory allocation, we provide the system using prometheus(dcgm and node-exporter) + grafana. The system shows resource-usage of both CPU and GPU.
 
 Hasktorch's memory allocation consists of GHC's allocation and libtorch's one.
 libtorch allocates memory on both CPU and GPU.
 Hasktorch uses GC to manage libtorch's shared pointers.
 When GC is called, the shared pointers should be released.
 But GHC's memory profiler and cuda's one can not show these allocations same time.
+This system improves the situation.
 
 # Architecture
 
@@ -26,7 +27,7 @@ promethus(daemon) -> grafana(web server)
   The file includes metrics for node-exporter.
 3. Install prometheus-node-exporter.
   node-exporter provides metrics for promethus by TCP/IP.
-4. Install grafana-server.
+4. Install prometheus and grafana-server.
 
 # Setup to get GHC's metrics.
 
