@@ -38,3 +38,5 @@ promethus(daemon) -> grafana(web server)
 
 1, Paste following json-file to setup dashboard. 
  https://gist.github.com/junjihashimoto/c244a89cf815434f4409bc6acbf3a2c3
+
+![Dashboard of grafana](https://user-images.githubusercontent.com/2469618/68619964-d9814f00-050f-11ea-9685-f8a21837d8a9.png)
