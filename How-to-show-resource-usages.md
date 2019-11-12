@@ -17,6 +17,7 @@ hasktorch's program -> /var/lib/node-exporter/ghc.prom(file)
 /var/lib/node-exporter/{dcgm,ghc}.prom  -> node-exporter(daemon) -> promethus(daemon)
 promethus(daemon) -> grafana(web server)
 ```
+ToDo: Write UML for the diagram.
 
 # Setup to get CUDA's metrics.
 
@@ -42,3 +43,7 @@ promethus(daemon) -> grafana(web server)
  https://gist.github.com/junjihashimoto/c244a89cf815434f4409bc6acbf3a2c3
 
 ![Dashboard of grafana](https://user-images.githubusercontent.com/2469618/68619964-d9814f00-050f-11ea-9685-f8a21837d8a9.png)
+
+# ToDo
+
+It is not so easy to setup this system. I would like to provide nix packages to setup it.
