@@ -19,24 +19,25 @@ promethus(daemon) -> grafana(web server)
 
 # Setup to get CUDA's metrics.
 
-1, Install [datacenter-gpu-manager](https://docs.nvidia.com/datacenter/dcgm/latest/dcgm-user-guide/getting-started.html)
+1. Install [datacenter-gpu-manager](https://docs.nvidia.com/datacenter/dcgm/latest/dcgm-user-guide/getting-started.html).
   We need `dcgmi` command to get CUDA's metrics.
-2, Install [dcgm-exporter](https://github.com/NVIDIA/gpu-monitoring-tools/tree/master/exporters/prometheus-dcgm/dcgm-exporter)
+2. Install [dcgm-exporter](https://github.com/NVIDIA/gpu-monitoring-tools/tree/master/exporters/prometheus-dcgm/dcgm-exporter).
   This program writes the file of '/var/lib/node-exporter/dcgm.prom'.
   The file includes metrics for node-exporter.
-3, Install prometheus-node-exporter
+3. Install prometheus-node-exporter.
   node-exporter provides metrics for promethus by TCP/IP.
-4, Install grafana-server
+4. Install grafana-server.
 
 # Setup to get GHC's metrics.
 
-1, Install [prometheus-client](http://hackage.haskell.org/package/prometheus-client) and [prometheus-metrics-ghc](http://hackage.haskell.org/package/prometheus-metrics-ghc)
-2, Change your program to output GHC's merics in '/var/lib/node-exporter/ghc.prom'
+1. Install [prometheus-client](http://hackage.haskell.org/package/prometheus-client) and [prometheus-metrics-ghc](http://hackage.haskell.org/package/prometheus-metrics-ghc).
+2. Change your program to output GHC's merics in '/var/lib/node-exporter/ghc.prom'.
+
   See https://github.com/hasktorch/hasktorch/pull/241
 
 # Setup dashboard of grafana
 
-1, Paste following json-file to setup dashboard. 
+1. Paste following json-file to setup dashboard. 
  https://gist.github.com/junjihashimoto/c244a89cf815434f4409bc6acbf3a2c3
 
 ![Dashboard of grafana](https://user-images.githubusercontent.com/2469618/68619964-d9814f00-050f-11ea-9685-f8a21837d8a9.png)
