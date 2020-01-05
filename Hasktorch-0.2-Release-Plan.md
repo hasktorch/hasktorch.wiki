@@ -72,3 +72,7 @@ Thus tasks pertaining to milestone #4, "Examples, documentation, and other onboa
 
 - Extend examples suite to include canonical neural network examples - MNIST, CIFAR, NLP applications
 - Write introductory materials and API documents for milestones 1-3
+
+## Milestone 6: Module or Pattern for data loading
+
+- Implement or provide a solution for an analogue to pytorch's dataloader / dataset patterns
