@@ -43,6 +43,10 @@ Thus tasks pertaining to milestone #4, "Examples, documentation, and other onboa
 - Introductory tutorials on use of typed tensors walking through several examples
 - Haddock docs for library API
 
+PRs:
+
+https://github.com/hasktorch/hasktorch/issues?utf8=%E2%9C%93&q=+label%3A%220.2+typed+dimensions%22+
+
 ## Milestone 2: Library support for optimizers
 
 - Research different language representations of optimization and converge on interface
