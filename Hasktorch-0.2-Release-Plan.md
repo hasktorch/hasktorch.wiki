@@ -43,9 +43,7 @@ Thus tasks pertaining to milestone #4, "Examples, documentation, and other onboa
 - Introductory tutorials on use of typed tensors walking through several examples
 - Haddock docs for library API
 
-PRs:
-
-https://github.com/hasktorch/hasktorch/issues?utf8=%E2%9C%93&q=+label%3A%220.2+typed+dimensions%22+
+[Pull Requests](https://github.com/hasktorch/hasktorch/issues?utf8=%E2%9C%93&q=+label%3A%220.2+typed+dimensions%22+)
 
 ## Milestone 2: Library support for optimizers
 
@@ -57,6 +55,8 @@ https://github.com/hasktorch/hasktorch/issues?utf8=%E2%9C%93&q=+label%3A%220.2+t
 - Introductory tutorials using the optimizer interface
 - Haddock docs for library API
 
+[Pull Requests](https://github.com/hasktorch/hasktorch/issues?utf8=%E2%9C%93&q=label%3A%220.2+optimizers%22+)
+
 ## Milestone 3: Improve resource management and GPU support, address any scalability issues
 
 - Multiple test implementations using medium-scale image and NLP applications 
@@ -67,6 +67,8 @@ https://github.com/hasktorch/hasktorch/issues?utf8=%E2%9C%93&q=+label%3A%220.2+t
 - Implement GPU-supporting versions of select examples
 - Write introductory tutorial on GPU usage
 
+[Pull Requests](https://github.com/hasktorch/hasktorch/issues?utf8=%E2%9C%93&q=+label%3A%220.2+scaling+%26+gpu%22+)
+
 ## Milestone 4: Stabilize and Converge Typed / Untyped APIs
 
 - Stabilie signatures of high level APIs
@@ -76,6 +78,8 @@ https://github.com/hasktorch/hasktorch/issues?utf8=%E2%9C%93&q=+label%3A%220.2+t
 
 - Extend examples suite to include canonical neural network examples - MNIST, CIFAR, NLP applications
 - Write introductory materials and API documents for milestones 1-3
+
+[Pull Requests](https://github.com/hasktorch/hasktorch/issues?utf8=%E2%9C%93&q=+label%3A%220.2+examples+%26+docs%22+)
 
 ## Milestone 6: Module or Pattern for data loading
 
