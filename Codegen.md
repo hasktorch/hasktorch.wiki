@@ -10,7 +10,7 @@ The codegen generates following Files.
 
 
 |  Layer  |  Generated Code  |  Input  |   Maintainer of Input-File  |
-| ---- | ---- | ---- |
+| ---- | ---- | ---- |---- |
 |  Raw FFI |  Torch.Internal.Unmanaged.Native  |  Declarations.yaml | Pytorch  |
 |  Managed FFI |  Torch.Internal.Managed.Native  |  Declarations.yaml | Pytorch  |
 |  High Level(Untyped)  |  Torch.Functional.Internal  |  Declarations.yaml | Pytorch  |
