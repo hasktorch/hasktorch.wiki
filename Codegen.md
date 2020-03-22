@@ -1,6 +1,6 @@
 # Introduction
 
-The reason I am writing this wiki is explaining about codegen of hasktorch.
+The reason I am writing this wiki is explaining about the detail of codegen.
 
 The codegen generates following Files.
 
