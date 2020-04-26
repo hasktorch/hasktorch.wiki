@@ -20,6 +20,7 @@ $ sudo shutdown -r now
 ```
 
 3. Check GPU status by nvidia-smi
+
 nvidia-smi shows detected GPU and the version of CUDA.
 
 In this case, the version of cuda is 10.1, so you should use a program which is less than cuda-10.1.
