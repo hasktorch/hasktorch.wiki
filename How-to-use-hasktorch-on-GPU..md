@@ -1,0 +1,79 @@
+# Introduction
+
+There are several environments where we can use the GPU.
+I will show notes to setup the enviroments
+
+
+# Ubuntu using nixpkgs on GCE 
+
+1. Launch ubuntu instance having GPU on GCE
+
+2. Install nvidia-drivers on the instance
+```
+$ sudo apt install ubuntu-drivers-common
+$ sudo apt update -qq
+$ ubuntu-drivers devices
+### This command shows recommended drivers.
+$ sudo apt install nvidia-driver-435
+### reboot
+$ sudo shutdown -r now
+```
+
+3. Check GPU status by nvidia-smi
+nvidia-smi shows detected GPU and the version of CUDA.
+
+In this case, the version of cuda is 10.1, so you should use a program which is less than cuda-10.1.
+```
+$ nvidia-smi 
+Sun Apr 26 17:16:33 2020       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 435.21       Driver Version: 435.21       CUDA Version: 10.1     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|===============================+======================+======================|
+|   0  Tesla T4            Off  | 00000000:00:04.0 Off |                    0 |
+| N/A   67C    P0    30W /  70W |      0MiB / 15109MiB |      0%      Default |
++-------------------------------+----------------------+----------------------+
++-----------------------------------------------------------------------------+
+| Processes:                                                       GPU Memory |
+|  GPU       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|  No running processes found                                                 |
++-----------------------------------------------------------------------------+
+```
+
+4. Install nix and cachix
+
+```
+$ curl -L https://nixos.org/nix/install | sh
+$ nix-env -iA cachix -f https://cachix.org/api/v1/install; cachix use hasktorch
+```
+5. Install nixGL
+
+```
+$ cd
+$ git clone https://github.com/guibou/nixGL.git
+$ cd ~/nixGL/
+$ nix-env -f ./ -iA nixGLNvidia
+```
+
+5. Install hasktorch
+
+```
+$ cd
+$ git clone https://github.com/hasktorch/hasktorch
+$ cd ~/hasktorch/
+$ nix-build -A hasktorch-examples_cudatoolkit_9_2 
+```
+
+6 Run a program using GPU
+
+```
+$ cd ~/hasktorch/
+$ ./examples/mnist-mlp/setup-data.sh
+$ export DEVICE=cuda:0
+$ nixGLNvidia ./result/bin/static-mnist-cnn
+Epoch: 1. Test loss: 4.3995637e-3. Test error-rate: 0.8775
+Epoch: 2. Test loss: 4.431295e-3. Test error-rate: 0.8775
+```
