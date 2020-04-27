@@ -90,7 +90,14 @@ Epoch: 2. Test loss: 4.431295e-3. Test error-rate: 0.8775
 $ gcloud compute images create nixos-18091228a4c4cbb613c-x86-64-linux --source-uri gs://nixos-cloud-images/nixos-image-18.09.1228.a4c4cbb613c-x86_64-linux.raw.tar.gz
 ```
 
-2. 
+2. Install nvidia-driver
+
+```
+
+$ cat /etc/nixos/configuration.nix
+$ sudo nix-channel --add https://nixos.org/channels/nixos-20.03 nixos
+$ sudo nixos-rebuild switch --upgrade
+```
 
 
 ### References
