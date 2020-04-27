@@ -93,6 +93,8 @@ $ gcloud compute images create nixos-18091228a4c4cbb613c-x86-64-linux --source-u
 2. Install nvidia-driver
 
 ```
+$ nix-env -iA nixos.vim
+
 $ cat /etc/nixos/configuration.nix 
 { pkgs, ... }:
 
@@ -105,8 +107,7 @@ $ cat /etc/nixos/configuration.nix
             
   nixpkgs.config.allowUnfree = true;
 }
-$ sudo nix-channel --add https://nixos.org/channels/nixos-20.03 nixos
-$ sudo nixos-rebuild switch --upgrade
+$ sudo nixos-rebuild switch
 ```
 
 
