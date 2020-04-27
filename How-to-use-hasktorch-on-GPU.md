@@ -93,8 +93,18 @@ $ gcloud compute images create nixos-18091228a4c4cbb613c-x86-64-linux --source-u
 2. Install nvidia-driver
 
 ```
+$ cat /etc/nixos/configuration.nix 
+{ pkgs, ... }:
 
-$ cat /etc/nixos/configuration.nix
+{
+  imports = [ <nixpkgs/nixos/modules/virtualisation/google-compute-image.nix> ];
+  systemd.services.nvidia-control-devices = {
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig.ExecStart = "${pkgs.linuxPackages.nvidia_x11.bin}/bin/nvidia-smi";
+  };
+            
+  nixpkgs.config.allowUnfree = true;
+}
 $ sudo nix-channel --add https://nixos.org/channels/nixos-20.03 nixos
 $ sudo nixos-rebuild switch --upgrade
 ```
