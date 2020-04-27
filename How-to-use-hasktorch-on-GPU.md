@@ -82,7 +82,16 @@ Epoch: 1. Test loss: 4.3995637e-3. Test error-rate: 0.8775
 Epoch: 2. Test loss: 4.431295e-3. Test error-rate: 0.8775
 ```
 
-# NixOS
+# NixOS on GCE
+
+1. Create nixos image for GCE
+
+```
+$ gcloud compute images create nixos-18091228a4c4cbb613c-x86-64-linux --source-uri gs://nixos-cloud-images/nixos-image-18.09.1228.a4c4cbb613c-x86_64-linux.raw.tar.gz
+```
+
+2. 
+
 
 ### References
 
