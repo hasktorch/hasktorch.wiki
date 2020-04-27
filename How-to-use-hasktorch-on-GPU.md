@@ -87,3 +87,4 @@ Epoch: 2. Test loss: 4.431295e-3. Test error-rate: 0.8775
 ### References
 
 * https://nixos.wiki/wiki/Nvidia
+* https://nixos.wiki/wiki/Install_NixOS_on_GCE
