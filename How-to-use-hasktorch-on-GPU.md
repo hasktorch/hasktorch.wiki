@@ -58,6 +58,8 @@ $ find /nix/store/|grep libcuda
 /nix/store/kgvx748ll09cvi3gjbs10iakmvsdrkia-libtorch-cu102-1.5/lib/libcudart-80664282.so.10.2
 $ export LD_LIBRARY_PATH=/nix/store/0dgrvar0vj6xlsya0awis9s45bl9v78y-nvidia-x11-440.82-5.4.35/lib
 ```
+Using `pkgs.linuxPackages.nvidia_x11` might be better than above command. 
+https://github.com/grahamc/nixos-cuda-example/blob/master/cuda-samples/default.nix#L21
 
 5. Install hasktorch
 
