@@ -44,7 +44,7 @@ $ cat /etc/nixos/configuration.nix
 $ sudo nixos-rebuild switch
 ```
 
-4. Set LD_LIBRARY_PATH to libcuda.so
+4. Find libcuda.so, and set LD_LIBRARY_PATH to the directory
 
 ```
 $ find /nix/store/|grep libcuda
