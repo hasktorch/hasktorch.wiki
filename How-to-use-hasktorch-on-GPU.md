@@ -9,6 +9,33 @@ libtorch requires compute capability is greater than 3.5.
 
 I will show notes to setup the enviroments.
 
+# Nixos on EC2
+
+1. Launch nixos-20.03 on EC2
+
+2. Install cachix
+
+
+3. Install nvidia-drivers
+```
+$ nix-env -iA nixos.vim
+$ cat /etc/nixos/configuration.nix 
+{pkgs,...}:
+{
+  imports = [ <nixpkgs/nixos/modules/virtualisation/amazon-image.nix> ./cachix.nix ];
+  ec2.hvm = true;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  systemd.services.nvidia-control-devices = {
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig.ExecStart = "${pkgs.linuxPackages.nvidia_x11.bin}/bin/nvidia-smi";
+  };
+            
+  nixpkgs.config.allowUnfree = true;
+  
+}
+$ sudo nixos-rebuild switch
+```
+```
 
 # Ubuntu using nixpkgs on GCE 
 
