@@ -11,10 +11,17 @@ I will show notes to setup the enviroments.
 
 # Nixos on EC2
 
-1. Launch nixos-20.03 on EC2
+1. Launch nixos-20.03 on EC2 and login the instance by default user(root).
+
+```
+$ ssh -i <generated key> root@<IP of the instance>
+```
 
 2. Install cachix
 
+```
+$ nix-env -iA cachix -f https://cachix.org/api/v1/install; cachix use hasktorch
+```
 
 3. Install nvidia-drivers
 ```
