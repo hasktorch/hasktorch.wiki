@@ -102,6 +102,7 @@ $ cat /etc/nixos/configuration.nix
 
 {
   imports = [ <nixpkgs/nixos/modules/virtualisation/google-compute-image.nix> ];
+  services.xserver.videoDrivers = [ "nvidia" ];
   systemd.services.nvidia-control-devices = {
     wantedBy = [ "multi-user.target" ];
     serviceConfig.ExecStart = "${pkgs.linuxPackages.nvidia_x11.bin}/bin/nvidia-smi";
