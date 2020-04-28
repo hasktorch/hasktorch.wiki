@@ -306,6 +306,15 @@ my-gpu-vz8wq   0/1     Completed   0          22m
 $ kubectl delete -f job.yaml
 ```
 
+4. Debug
+
+If you have problems, try the following commands.
+
+```
+$ kubectl get pods
+$ kubectl describe pod
+```
+
 ### References
 * https://cloud.google.com/kubernetes-engine/docs/how-to/gpus
  
