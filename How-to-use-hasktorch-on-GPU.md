@@ -202,3 +202,4 @@ $ sudo nixos-rebuild switch
 
 * https://nixos.wiki/wiki/Nvidia
 * https://nixos.wiki/wiki/Install_NixOS_on_GCE
+* https://github.com/tweag/terraform-nixos/tree/master/google_image_nixos_custom
