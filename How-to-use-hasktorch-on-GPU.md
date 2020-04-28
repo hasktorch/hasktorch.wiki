@@ -35,7 +35,6 @@ $ cat /etc/nixos/configuration.nix
 }
 $ sudo nixos-rebuild switch
 ```
-```
 
 # Ubuntu using nixpkgs on GCE 
 
