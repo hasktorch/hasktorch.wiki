@@ -36,6 +36,44 @@ $ cat /etc/nixos/configuration.nix
 $ sudo nixos-rebuild switch
 ```
 
+4. Set LD_LIBRARY_PATH to libcuda.so
+
+```
+$ find /nix/store/|grep libcuda
+/nix/store/ing7kjzfya75qf0qdqdijj9j0w3l3mky-libtorch-cu92-1.5/lib/libcudart-72ec04ea.so.9.2
+/nix/store/pzswnfakxia7fapazswfkyndc889hz7s-nvidia-x11-440.82-5.4.35-lib32/lib/libcuda.so.1
+/nix/store/pzswnfakxia7fapazswfkyndc889hz7s-nvidia-x11-440.82-5.4.35-lib32/lib/libcuda.so.440.82
+/nix/store/pzswnfakxia7fapazswfkyndc889hz7s-nvidia-x11-440.82-5.4.35-lib32/lib/libcuda.so
+/nix/store/0dgrvar0vj6xlsya0awis9s45bl9v78y-nvidia-x11-440.82-5.4.35/lib/libcuda.so.1
+/nix/store/0dgrvar0vj6xlsya0awis9s45bl9v78y-nvidia-x11-440.82-5.4.35/lib/libcuda.so.440.82
+/nix/store/0dgrvar0vj6xlsya0awis9s45bl9v78y-nvidia-x11-440.82-5.4.35/lib/libcuda.so
+/nix/store/kgvx748ll09cvi3gjbs10iakmvsdrkia-libtorch-cu102-1.5/lib/libcudart-80664282.so.10.2
+$ export LD_LIBRARY_PATH=/nix/store/0dgrvar0vj6xlsya0awis9s45bl9v78y-nvidia-x11-440.82-5.4.35/lib
+```
+
+5. Install hasktorch
+
+```
+$ cd
+$ nix-env -iA nixos.git
+$ git clone https://github.com/hasktorch/hasktorch
+$ cd ~/hasktorch/
+$ nix-build -A hasktorch-examples_cudatoolkit_9_2 
+```
+
+6 Run a program using GPU
+
+```
+$ cd ~/hasktorch/
+$ nix-env -iA nixos.wget
+$ ./examples/mnist-mlp/setup-data.sh
+$ export DEVICE=cuda:0
+$ ./result/bin/static-mnist-mlp 
+Epoch: 1. Test loss: 3.6274174e-3. Test error-rate: 0.5226
+Epoch: 2. Test loss: 3.8614853e-3. Test error-rate: 0.5988
+```
+
+
 # Ubuntu using nixpkgs on GCE 
 
 1. Launch ubuntu instance having GPU on GCE
