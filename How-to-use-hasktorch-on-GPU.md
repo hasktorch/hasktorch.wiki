@@ -16,6 +16,7 @@ I will show notes to setup the enviroments.
 ```
 $ ssh -i <generated key> root@<IP of the instance>
 ```
+Reference documentation: https://typeclasses.com/nixos-on-aws
 
 2. Install cachix
 
