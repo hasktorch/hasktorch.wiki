@@ -164,7 +164,7 @@ Epoch: 2. Test loss: 4.431295e-3. Test error-rate: 0.8775
 
 # NixOS on GCE(Not working)
 
-Note: nixos-1809 does not support telsa t4. You should upgrade image of nixos, because nixos-1809 provides nvidia-390 which does not support telsa t4. But nixos-20.03 for GCE is not provided.
+Note: nixos-1809 does not support tesla t4. You should upgrade image of nixos, because nixos-1809 provides nvidia-390 which does not support tesla t4. But nixos-20.03 for GCE is not provided.
 
 1. Create nixos image for GCE
 
