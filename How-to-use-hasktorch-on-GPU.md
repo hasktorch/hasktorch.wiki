@@ -12,6 +12,7 @@ I will show notes to setup the enviroments.
 * [NixOS on EC2](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#nixos-on-ec2)
 * [Ubuntu using nixpkgs on GCE](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU/_edit#ubuntu-using-nixpkgs-on-gce)
 * [NixOS on GCE(Not working, Looking for help)](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU/_edit#nixos-on-gcenot-working)
+* [Ubuntu on GKE](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU/_edit#ubuntu-on-gke)
 
 # NixOS on EC2
 
@@ -204,3 +205,107 @@ $ sudo nixos-rebuild switch
 * https://nixos.wiki/wiki/Nvidia
 * https://nixos.wiki/wiki/Install_NixOS_on_GCE
 * https://github.com/tweag/terraform-nixos/tree/master/google_image_nixos_custom
+
+
+# Ubuntu on GKE
+
+1. Launch kubenetes cluster
+
+Note: following script uses machine-type = n1-standard-4. 
+The machine's memory-size is 15GB.
+
+```
+REGION=asia-northeast1
+ZONE=${REGION}-a
+PROJECT=`gcloud config get-value project`
+CLUSTER=test-cluster
+SCOPE="https://www.googleapis.com/auth/cloud-platform"
+gcloud config set compute/zone ${ZONE}
+gcloud config set project ${PROJECT}
+# create default cluster
+gcloud container clusters create ${CLUSTER} \
+     --zone asia-northeast1-a \
+     --scopes ${SCOPE} \
+     --enable-ip-alias --enable-autoscaling --min-nodes "1" --max-nodes "3" \
+     --scopes=gke-default \
+     --addons HorizontalPodAutoscaling,HttpLoadBalancing
+# create node-pools of gpu
+gcloud container node-pools create t4 \
+     --accelerator type=nvidia-tesla-t4,count=1 \
+     --machine-type n1-standard-4 \
+     --zone asia-northeast1-a --cluster ${CLUSTER} \
+     --num-nodes 0 --min-nodes 0 --max-nodes 2 --enable-autoscaling
+
+# setup nvidia-driver
+gcloud container clusters get-credentials ${CLUSTER} \
+     --zone ${ZONE} \
+     --project ${PROJECT}
+kubectl apply -f https://raw.githubusercontent.com/GoogleCloudPlatform/container-engine-accelerators/master/nvidia-driver-installer/cos/daemonset-preloaded.yaml
+```
+
+2. Create container image
+
+At first, copy your program(e.g. static-mnist-mlp) in a local directory.
+
+Then create container-image, and upload it.
+
+```
+$ cat Dockerfile
+FROM nvidia/cuda:10.0-runtime-ubuntu18.04
+ARG VERSION=1.5.0
+
+RUN apt update -qq && apt -y install wget unzip libtinfo-dev
+RUN wget -qc https://download.pytorch.org/libtorch/cu92/libtorch-cxx11-abi-shared-with-deps-${VERSION}%2Bcu92.zip && \
+    unzip -q libtorch-cxx11-abi-shared-with-deps-${VERSION}+cu92.zip  && \
+    cp -r libtorch/* /usr/ && \
+    rm -rf libtorch-*.zip libtorch
+COPY . /usr/src/myapp
+WORKDIR /usr/src/myapp
+ENV DEVICE cuda:0
+ENV LD_PRELOAD /usr/lib/libtorch_cuda.so
+RUN mkdir data && cd data && \
+    wget -qc http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz && \
+    wget -qc http://yann.lecun.com/exdb/mnist/train-labels-idx1-ubyte.gz && \
+    wget -qc http://yann.lecun.com/exdb/mnist/t10k-images-idx3-ubyte.gz && \
+    wget -qc http://yann.lecun.com/exdb/mnist/t10k-labels-idx1-ubyte.gz
+
+RUN cp -r libs/* /lib/x86_64-linux-gnu/
+CMD [ "./static-mnist-mlp" ]
+$ gcloud builds submit --tag gcr.io/${PROJECT}/my-gpu:latest .
+```
+
+3. Write a job for kubernetes, and run it.
+
+```
+$ cat job.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: my-gpu
+spec:
+  completions: 1
+  parallelism: 1
+  template:
+    spec:
+      containers:
+      - name: my-gpu
+        image: gcr.io/test-cluster/my-gpu:latest
+        resources:
+          limits:
+            nvidia.com/gpu: 1
+      nodeSelector:
+        cloud.google.com/gke-accelerator: nvidia-tesla-t4
+      restartPolicy: Never
+$ kubectl apply -f job.yaml
+$ kubectl logs -f job/my-gpu
+Epoch: 1. Test loss: 3.4368816e-3. Test error-rate: 0.5372
+..
+$ kubectl get pods
+NAME           READY   STATUS      RESTARTS   AGE
+my-gpu-vz8wq   0/1     Completed   0          22m
+$ kubectl delete -f job.yaml
+```
+
+### References
+* https://cloud.google.com/kubernetes-engine/docs/how-to/gpus
+ 
