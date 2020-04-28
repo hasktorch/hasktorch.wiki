@@ -9,7 +9,7 @@ libtorch requires compute capability is greater than 3.5.
 
 I will show notes to setup the enviroments.
 
-# Nixos on EC2
+# NixOS on EC2
 
 1. Launch nixos-20.03 on EC2 and login the instance by default user(root).
 
