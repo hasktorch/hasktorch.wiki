@@ -1,9 +1,12 @@
 # Introduction
 
 There are several environments where we can use the GPU.
+
 Let's check compute capability before creating an instance.
 https://developer.nvidia.com/cuda-gpus#compute
+
 libtorch requires compute capability is greater than 3.5.
+
 I will show notes to setup the enviroments.
 
 
