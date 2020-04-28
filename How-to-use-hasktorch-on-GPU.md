@@ -131,7 +131,7 @@ $ nix-env -iA cachix -f https://cachix.org/api/v1/install; cachix use hasktorch
 5. Install nixGL
 
 When we use ubuntu, nvidia drivers are placed on `/usr/lib/x86_64-linux-gnu/`.
-`/run/opengl-driver/lib` is used on nixos. nixGL sets `LD_LIBRARY_PATH` for os other than nixos.
+`/nix/store/*-nvidia-x11-*/lib` is used on nixos. nixGL sets `LD_LIBRARY_PATH` for os other than nixos.
 
 ```
 $ cd
