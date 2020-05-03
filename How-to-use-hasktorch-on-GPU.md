@@ -16,7 +16,7 @@ I will show notes to setup the enviroments.
 
 # NixOS on EC2
 
-1. Launch nixos-20.03 on EC2 and login the instance by default user(root).
+1. Launch nixos-20.03 on EC2 and login to the instance by default user(root).
 
 ```
 $ ssh -i <generated key> root@<IP of the instance>
