@@ -13,6 +13,7 @@ I will show notes to setup the enviroments.
 * [Ubuntu using nixpkgs on GCE](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#ubuntu-using-nixpkgs-on-gce)
 * [NixOS on GCE(Not working, Looking for help)](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#nixos-on-gcenot-working)
 * [Ubuntu on GKE](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#ubuntu-on-gke)
+* [NixOS on GKE](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#nixos-on-gke)
 
 # NixOS on EC2
 
@@ -318,3 +319,43 @@ $ kubectl describe pod
 ### References
 * https://cloud.google.com/kubernetes-engine/docs/how-to/gpus
  
+
+# NixOS on GKE
+
+1. Launch GKE
+
+See [Ubuntu on GKE](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#ubuntu-on-gke)
+
+
+2. Create container image
+
+```
+$ cat > Dockerfile
+FROM nixos/nix
+
+RUN nix-channel --add https://nixos.org/channels/nixpkgs-unstable nixpkgs
+RUN nix-channel --update
+
+RUN mkdir -p ~/.config/nixpkgs
+RUN echo "{allowUnfree=true;}" > ~/.config/nixpkgs/config.nix
+RUN nix-env -i nvidia-x11-440.82-5.4.38
+RUN nix-env -iA cachix -f https://cachix.org/api/v1/install; cachix use hasktorch
+RUN nix-env -iA hasktorch-examples_cudatoolkit_10_2 -f https://github.com/hasktorch/hasktorch/tarball/master
+ENV DEVICE=cuda:0
+RUN mkdir data && cd data && \
+    wget -qc http://yann.lecun.com/exdb/mnist/train-images-idx3-ubyte.gz && \
+    wget -qc http://yann.lecun.com/exdb/mnist/train-labels-idx1-ubyte.gz && \
+    wget -qc http://yann.lecun.com/exdb/mnist/t10k-images-idx3-ubyte.gz && \
+    wget -qc http://yann.lecun.com/exdb/mnist/t10k-labels-idx1-ubyte.gz
+ENV LD_LIBRARY_PATH /nix/store/7jf4b835sa5d49nfdvy0qx16lnnvgdfj-nvidia-x11-440.82-5.4.38/lib
+ENV NCCL_VERSION "2.4.8"
+ENV NVIDIA_DRIVER_CAPABILITIES "compute,utility"
+ENV NVIDIA_REQUIRE_CUDA "cuda>=10.2 brand=tesla,driver>=384,driver<385 brand=tesla,driver>=396,driver<397 brand=tesla,driver>=410,driver<411"
+ENV NVIDIA_VISIBLE_DEVICES all
+CMD [ "static-mnist-mlp" ]
+$ gcloud builds submit --tag gcr.io/${PROJECT}/my-gpu:latest .
+```
+
+3. Write a job for kubernetes, and run it.
+
+See [Ubuntu on GKE](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#ubuntu-on-gke)
