@@ -329,6 +329,8 @@ See [Ubuntu on GKE](https://github.com/hasktorch/hasktorch/wiki/How-to-use-haskt
 
 2. Create container image
 
+Set NVIDIA_* variables to use `/dev/nvidia-uvm`.
+
 ```
 $ cat > Dockerfile
 FROM nixos/nix
