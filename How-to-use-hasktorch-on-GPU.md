@@ -361,3 +361,7 @@ $ gcloud builds submit --tag gcr.io/${PROJECT}/my-gpu:latest .
 3. Write a job for kubernetes, and run it.
 
 See [Ubuntu on GKE](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#ubuntu-on-gke)
+
+### References
+* https://gitlab.com/nvidia/container-images/cuda/-/blob/ubuntu16.04/10.1/base/Dockerfile#L31-33
+* https://github.com/NVIDIA/nvidia-docker/issues/997
