@@ -49,7 +49,7 @@ Following data and programs are used.
 
 * Hasktorch's throughput per epoch is higher than pytorch's one.
    ( hasktorch = 60 epoch / min , pytorch = 5 epoch / min)
-* pytorch's bottleneck of throuphput is python's evaluator.
+* pytorch's bottleneck of throuphput is python's evaluator. Second bottleneck is libgomp which is the same as hasktorch's one.
 * Hasktorch's memory usage is 18 times that of pytorch's one.
    ( hasktorch uses as much memory as system has.)
 * Hasktorch's loss is not converged.
