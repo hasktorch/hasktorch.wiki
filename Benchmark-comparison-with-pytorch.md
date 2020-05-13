@@ -18,6 +18,7 @@ Following data and programs are used.
 * cpu memory : 2.5GB
 * gpu memory : 1.7GB
 * time : 3.5mins
+* epoch : 14
 
 * accurary : 99%
 
@@ -28,3 +29,17 @@ Following data and programs are used.
 
 # Hasktorch
 
+### resource usage
+
+* cpu load : 56
+* gpu utilization : 50%
+* cpu memory : 3GB
+* gpu memory : 32GB
+* time : 5mins
+* epoch : 471
+
+* accurary : 80%
+
+![](https://user-images.githubusercontent.com/2469618/81789628-37cecf00-953f-11ea-852e-03cfc7d1d613.png)
+![image](https://user-images.githubusercontent.com/2469618/81789527-1372f280-953f-11ea-93d5-b5a83a1d9f33.png)
+![perf top](https://user-images.githubusercontent.com/2469618/81789580-2685c280-953f-11ea-9c00-82e09233f980.png)
