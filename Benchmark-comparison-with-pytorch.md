@@ -11,7 +11,8 @@ Following data and programs are used.
 
 # Pytorch 
 
-* resource usage
+### resource usage
+
 * cpu load : 1.5
 * gpu utilization : 15%
 * cpu memory : 2.5GB
