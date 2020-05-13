@@ -23,6 +23,7 @@ Following data and programs are used.
 
 ![](https://user-images.githubusercontent.com/2469618/81639106-f57d9300-9455-11ea-90bc-3dbf85425c08.png)
 ![image](https://user-images.githubusercontent.com/2469618/81639330-953b2100-9456-11ea-813e-b9a9d718ab91.png)
+![perf top](https://user-images.githubusercontent.com/2469618/81788515-972bdf80-953d-11ea-92e9-163be5593ac0.png)
 
 
 # Hasktorch
