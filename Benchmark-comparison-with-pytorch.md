@@ -56,6 +56,7 @@ Following data and programs are used.
 
 # ToDo
 
+* Reduce memory-uasge of hasktorch.
 * Match hasktorch's model to pytorch's one. The models used by pytorch and hasktorch are different. 
 * Check nvprof (https://devblogs.nvidia.com/cuda-pro-tip-nvprof-your-handy-universal-gpu-profiler/).
 * Can we use pytorh's profiler for hasktorch(https://pytorch.org/docs/stable/autograd.html#profiler)?
