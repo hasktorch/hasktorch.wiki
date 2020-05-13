@@ -54,3 +54,9 @@ Following data and programs are used.
    ( hasktorch uses as much memory as system has.)
 * Hasktorch's loss is not converged.
 
+# ToDo
+
+* Match hasktorch's model to pytorch's one. The models used by pytorch and hasktorch are different. 
+* Check nvprof (https://devblogs.nvidia.com/cuda-pro-tip-nvprof-your-handy-universal-gpu-profiler/).
+* Can we use pytorh's profiler for hasktorch(https://pytorch.org/docs/stable/autograd.html#profiler)?
+ 
