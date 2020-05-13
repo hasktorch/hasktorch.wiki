@@ -36,7 +36,7 @@ Following data and programs are used.
 * cpu memory : 3GB
 * gpu memory : 32GB
 * time : 5mins
-* epoch : 471
+* epoch : 421
 
 * accurary : 80%
 
@@ -49,7 +49,7 @@ Following data and programs are used.
 
 * Hasktorch's throughput per epoch is higher than pytorch's one.
    ( hasktorch = 60 epoch / min , pytorch = 5 epoch / min)
-* pytorch's bottleneck of throuphput is python's evaluator. Second bottleneck is libgomp which is the same as hasktorch's one.
+* pytorch's bottleneck of throughput is python's evaluator. Second bottleneck is libgomp which is the same as hasktorch's one.
 * Hasktorch's memory usage is 18 times that of pytorch's one.
    ( hasktorch uses as much memory as system has.)
 * Hasktorch's loss is not converged.
