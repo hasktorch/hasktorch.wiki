@@ -42,9 +42,15 @@ Following data and programs are used.
 
 ![image](https://user-images.githubusercontent.com/2469618/81789527-1372f280-953f-11ea-93d5-b5a83a1d9f33.png)
 ![](https://user-images.githubusercontent.com/2469618/81789628-37cecf00-953f-11ea-852e-03cfc7d1d613.png)
+
+In case of using libtorch's libgomp.
 ![perf top](https://user-images.githubusercontent.com/2469618/81789580-2685c280-953f-11ea-9c00-82e09233f980.png)
+
+In case of using libgomp1-dbg of ubuntu for the first time.
 ![](https://user-images.githubusercontent.com/2469618/81971132-912c2080-965b-11ea-86ca-7c2b84edf989.png)
 
+In case of using libgomp1-dbg of ubuntu for the second time.
+![](https://user-images.githubusercontent.com/2469618/81971805-a786ac00-965c-11ea-86d9-39d2caa3e1e3.png)
 # Result
 
 * Hasktorch's throughput per epoch is higher than pytorch's one.
