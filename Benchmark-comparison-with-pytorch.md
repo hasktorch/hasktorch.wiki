@@ -65,6 +65,22 @@ In case of using libgomp1-dbg of ubuntu.
 ![image](https://user-images.githubusercontent.com/2469618/81976233-34346880-9663-11ea-8f24-cc6631426414.png)
 ![image](https://user-images.githubusercontent.com/2469618/81975856-9ccf1580-9662-11ea-9e67-2f687f376e4c.png)
 
+# Hasktorch with both GC for each parameter update and "OMP_NUM_THREADS=2"
+
+### resource usage
+
+* cpu load : 2
+* gpu utilization : 58%
+* cpu memory : 2.2GB
+* gpu memory : 3.2GB
+* time : 4mins
+* epoch : 288
+
+
+![image](https://user-images.githubusercontent.com/2469618/81977464-051ef680-9665-11ea-9fb2-8526f74c619a.png)
+![image](https://user-images.githubusercontent.com/2469618/81977496-149e3f80-9665-11ea-9a04-cb8297307486.png)
+![image](https://user-images.githubusercontent.com/2469618/81977520-1e27a780-9665-11ea-890b-a690e17a5e5a.png)
+
 # Result
 
 * Hasktorch's throughput per epoch is higher than pytorch's one.
