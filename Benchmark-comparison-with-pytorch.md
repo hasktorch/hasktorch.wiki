@@ -11,7 +11,7 @@ Following data and programs are used.
 
 # Pytorch 
 
-### resource usage
+### Resource usage
 
 * cpu load : 1.5
 * gpu utilization : 15%
@@ -29,12 +29,12 @@ Following data and programs are used.
 
 # Hasktorch
 
-### condition
+### Condition
 
 * OS: nixos on docker
 * ghc: 8.8.3
 
-### resource usage
+### Resource usage
 
 * cpu load : 56
 * gpu utilization : 50%
@@ -57,12 +57,12 @@ In case of using libgomp1-dbg of ubuntu.
 
 # Hasktorch with GC for each parameter update
 
-### condition
+### Condition
 
 * OS: ubuntu 18.04 on docker
 * ghc: 8.10.1
 
-### resource usage
+### Resource usage
 
 * cpu load : 56
 * gpu utilization : 44%
@@ -110,12 +110,12 @@ index 4d12d257..09071420 100644
 root@e4ba9c9e43bf:/usr/src/hasktorch#  OMP_NUM_THREADS=2 ./dist-newstyle/build/x86_64-linux/ghc-8.10.1/examples-0.2.0.0/x/static-mnist-cnn/build/static-mnist-cnn/static-mnist-cnn
 OMP_NUM_THREADS=2 ./dist-newstyle/build/x86_64-linux/ghc-8.10.1/examples-0.2.0.0/x/static-mnist-cnn/build/static-mnist-cnn/static-mnist-cnn
 ```
-### condition
+### Condition
 
 * OS: ubuntu 18.04 on docker
 * ghc: 8.10.1
 
-### resource usage
+### Resource usage
 
 * cpu load : 2
 * gpu utilization : 58%
