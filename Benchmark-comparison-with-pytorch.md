@@ -107,8 +107,8 @@ OMP_NUM_THREADS=2 ./dist-newstyle/build/x86_64-linux/ghc-8.10.1/examples-0.2.0.0
 * gpu utilization : 58%
 * cpu memory : 2.2GB
 * gpu memory : 3.2GB
-* time : 4mins
-* epoch : 288
+* time : 5mins
+* epoch : 528
 
 
 ![image](https://user-images.githubusercontent.com/2469618/81977464-051ef680-9665-11ea-9fb2-8526f74c619a.png)
