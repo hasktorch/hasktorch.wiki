@@ -67,6 +67,40 @@ In case of using libgomp1-dbg of ubuntu.
 
 # Hasktorch with both GC for each parameter update and "OMP_NUM_THREADS=2"
 
+```
+root@e4ba9c9e43bf:/usr/src/hasktorch# git diff
+diff --git a/examples/static-mnist/Common.hs b/examples/static-mnist/Common.hs
+index 4d12d257..09071420 100644
+--- a/examples/static-mnist/Common.hs
++++ b/examples/static-mnist/Common.hs
+@@ -24,6 +24,8 @@ import           GHC.TypeLits.Extra
+ import           System.Environment
+ import           System.IO.Unsafe
+ import           System.Random
++import           Control.Monad.IO.Class (MonadIO(..))
++import           System.Mem (performGC)
+ 
+ import qualified Torch.Internal.Cast                     as ATen
+ import qualified Torch.Internal.Class                    as ATen
+@@ -48,11 +50,11 @@ import qualified Torch.TensorFactories         as D
+ import qualified Torch.Typed.Vision as I
+ 
+ foldLoop
+-  :: forall a b m . (Num a, Enum a, Monad m) => b -> a -> (b -> a -> m b) -> m b
+-foldLoop x count block = foldM block x ([1 .. count] :: [a])
++  :: forall a b m . (Num a, Enum a, Monad m, MonadIO m) => b -> a -> (b -> a -> m b) -> m b
++foldLoop x count block = foldM (\b a -> liftIO performGC >> block b a) x ([1 .. count] :: [a])
+ 
+ foldLoop_
+-  :: forall a b m . (Num a, Enum a, Monad m) => b -> a -> (b -> a -> m b) -> m ()
++  :: forall a b m . (Num a, Enum a, Monad m, MonadIO m) => b -> a -> (b -> a -> m b) -> m ()
+ foldLoop_ = ((void .) .) . foldLoop
+ 
+ crossEntropyLoss
+root@e4ba9c9e43bf:/usr/src/hasktorch#  OMP_NUM_THREADS=2 ./dist-newstyle/build/x86_64-linux/ghc-8.10.1/examples-0.2.0.0/x/static-mnist-cnn/build/static-mnist-cnn/static-mnist-cnn
+OMP_NUM_THREADS=2 ./dist-newstyle/build/x86_64-linux/ghc-8.10.1/examples-0.2.0.0/x/static-mnist-cnn/build/static-mnist-cnn/static-mnist-cnn
+```
+
 ### resource usage
 
 * cpu load : 2
