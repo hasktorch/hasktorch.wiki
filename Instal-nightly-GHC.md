@@ -28,8 +28,11 @@ RUN git checkout wip/perform-blocking-gc
 RUN git submodule init && git submodule update
 
 RUN apt -y --allow-downgrades --allow-remove-essential --allow-change-held-packages install autoconf automake
+
+# When you have custom patch, try it.
 COPY gc.patch .
 RUN patch -p1 < gc.patch
+
 RUN ./boot
 RUN ./configure --prefix=/opt/ghc/8.11.0-gc
 RUN make -j8
