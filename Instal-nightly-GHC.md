@@ -55,7 +55,7 @@ To install above tarball, untar it on root-directory and make links of both nigh
 $ cd / && tar xvfz /ghc/ghc-8.11.0-gc.tgz
 $ cd /opt/ghc 
 $ mv bin bin.org
-$ ln -s 8.11.0/bin .
-$ cd 8.11.0 && ln -s /opt/ghc/bin.bak/cabal .
+$ ln -s 8.11.0-gc/bin .
+$ cd 8.11.0-gc && ln -s /opt/ghc/bin.bak/cabal .
 ```
 
