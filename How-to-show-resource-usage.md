@@ -47,3 +47,15 @@ ToDo: Write UML for the diagram.
 # ToDo
 
 It is not so easy to setup this system. I would like to provide nix packages to setup it.
+
+
+# Other Related Tools
+
+* [nvtop](https://github.com/Syllo/nvtop)
+* [gpustat](https://github.com/wookayin/gpustat)
+* nvidia-smi with watch e.g. `watch -n 1 nvidia-smi`
+
+### References
+
+* https://unix.stackexchange.com/questions/38560/gpu-usage-monitoring-cuda
+
