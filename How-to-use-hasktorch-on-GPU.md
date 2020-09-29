@@ -9,7 +9,7 @@ libtorch requires compute capability is greater than 3.5.
 
 I will show notes to setup the enviroments.
 
-* [Ubuntu + Nix on EC2](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#nixos-on-ec2)
+* [Ubuntu + Nix on EC2](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#ubuntu--nix-on-ec2)
 * [NixOS on EC2](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#nixos-on-ec2)
 * [Ubuntu using nixpkgs on GCE](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#ubuntu-using-nixpkgs-on-gce)
 * [NixOS on GCE(Not working, Looking for help)](https://github.com/hasktorch/hasktorch/wiki/How-to-use-hasktorch-on-GPU#nixos-on-gcenot-working)
