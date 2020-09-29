@@ -18,6 +18,9 @@ I will show notes to setup the enviroments.
 
 # Ubuntu + Nix on EC2
 
+Please refer to [this document](https://docs.google.com/document/d/1XiSFG4ERVnTrh-x4WR4itR4XmP9_cpHZ5Arf4-e4xfY/edit?usp=sharing).
+Thanks, Randall!
+
 # NixOS on EC2
 
 1. Launch nixos-20.03 on EC2 and login to the instance by default user(root).
