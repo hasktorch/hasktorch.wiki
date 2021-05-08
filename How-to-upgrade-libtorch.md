@@ -45,17 +45,19 @@ git commit -a
 git push
 ```
 
-## Step 2. Update hasktorch/libtorch-nix
+## Step 2. Update hasktorch/libtorch-nix repository
 
-## Step 3. Update hasktorch/homebrew-libtorch-prebuild
+## Step 3. Update hasktorch/homebrew-libtorch-prebuild repository
 
-## Step 4. Update deps/get-deps.sh
+## Step 4. Update hasktorch/hasktorch repository
 
-## Step 5. Update libtorch-ffi package with codegen
+### Step 4-1. Update deps/get-deps.sh
 
-## Step 6. Update hasktorch package with codegen
+### Step 4-2. Update libtorch-ffi package with codegen
 
-## Step 7. Create a PR and Test it
+### Step 4-3. Update hasktorch package with codegen
+
+### Step 4-4. Create a PR and Test it
 
 
 
