@@ -6,7 +6,9 @@ This document shows how to upgrade libtorch.
 Here is the PR when upgrading from libtorch-1.7 to libtorch-1.8.
 https://github.com/hasktorch/hasktorch/pull/531
 
-# Step 1. Upload prebuild libtorch to hasktorch/libtorch-binary-for-ci
+# How to upgrade
+
+## Step 1. Upload prebuild libtorch to hasktorch/libtorch-binary-for-ci
 
 Take a snapshot of the pytorch.org binary files, and make packages for linux. upload the files to https://github.com/hasktorch/libtorch-binary-for-ci/releases.
 
@@ -14,7 +16,7 @@ The purpose is to prevent unexpected errors in CI.
 
 The URL of the files is adhoc, so if you get an error, check pytorch.org.
 
-## Setup
+### Setup
 
 ```
 ## Install gh command (https://cli.github.com/)
@@ -27,7 +29,7 @@ sudo apt install gh
 sudo apt install alien fakeroot
 ```
 
-## Download and Make Packages
+### Download and Make Packages
 
 ```
 git clone git@github.com:hasktorch/libtorch-binary-for-ci.git
@@ -43,17 +45,17 @@ git commit -a
 git push
 ```
 
-# Step 2. Update hasktorch/libtorch-nix
+## Step 2. Update hasktorch/libtorch-nix
 
-# Step 3. Update hasktorch/homebrew-libtorch-prebuild
+## Step 3. Update hasktorch/homebrew-libtorch-prebuild
 
-# Step 4. Update deps/get-deps.sh
+## Step 4. Update deps/get-deps.sh
 
-# Step 5. Update libtorch-ffi package with codegen
+## Step 5. Update libtorch-ffi package with codegen
 
-# Step 6. Update hasktorch package with codegen
+## Step 6. Update hasktorch package with codegen
 
-# Step 7. Create a PR and Test it
+## Step 7. Create a PR and Test it
 
 
 
