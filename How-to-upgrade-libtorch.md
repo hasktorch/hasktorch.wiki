@@ -47,7 +47,42 @@ git push
 
 ## Step 2. Update hasktorch/libtorch-nix repository
 
+```
+git clone git@github.com:hasktorch/libtorch-nix.git
+cd libtorch-nix
+
+# Update libtorch-version of https://github.com/hasktorch/libtorch-nix/blob/main/libtorch/release.nix#L6
+vim libtorch/release.nix
+
+# Update sha256 for each zip-file.
+# Use sha256 values of nix-prefetch-url command
+nix-prefetch-url --unpack <zipfile>
+vim libtorch/release.nix
+
+git commit -a 
+git push
+```
+
+
 ## Step 3. Update hasktorch/homebrew-libtorch-prebuild repository
+
+```
+git clone git@github.com:hasktorch/homebrew-libtorch-prebuild.git
+cd homebrew-libtorch-prebuild
+
+# Create a new brew-file
+cp libtorch-prebuild@1.8.rb libtorch-prebuild@1.8.1.rb
+sed -i -e 's/1.8.0/1.8.1/g' libtorch-prebuild@1.8.1.rb
+
+# Check sha256 of the libtorch file
+sha256sum <zip file>
+
+# Update sha256 of the brew-file to the sha256sum's output.
+vim libtorch-prebuild@1.8.1.rb
+
+git commit -a 
+git push
+```
 
 ## Step 4. Update hasktorch/hasktorch repository
 
