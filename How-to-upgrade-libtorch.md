@@ -51,13 +51,14 @@ git push
 
 ## Step 4. Update hasktorch/hasktorch repository
 
-### Step 4-1. Update nix
+### Step 4-1. Update nix and deps/get-deps.sh
 
 ```
+git clone git@github.com:hasktorch/hasktorch.git
+cd hasktorch
 niv update libtorch-nix
+sed -i -e 's/1.8.0/1.8.1/g' deps/get-deps.sh
 ```
-
-### Step 4-1. Update deps/get-deps.sh
 
 ### Step 4-2. Update libtorch-ffi package with codegen
 
