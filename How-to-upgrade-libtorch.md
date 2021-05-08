@@ -3,7 +3,10 @@
 hasktorch uses prebuilt libtorch of pytorch.org.
 This document shows how to upgrade libtorch.
 
-# Step 1. Upload prebuild libtorch to libtorch-binary-for-ci
+Here is the PR when upgrading from libtorch-1.7 to libtorch-1.8.
+https://github.com/hasktorch/hasktorch/pull/531
+
+# Step 1. Upload prebuild libtorch to hasktorch/libtorch-binary-for-ci
 
 Take a snapshot of the pytorch.org binary files, and make packages for linux. upload the files to https://github.com/hasktorch/libtorch-binary-for-ci/releases.
 
@@ -40,5 +43,18 @@ git commit -a
 git push
 ```
 
+# Step 2. Update hasktorch/libtorch-nix
 
-# Step 2. 
+# Step 3. Update hasktorch/homebrew-libtorch-prebuild
+
+# Step 4. Update deps/get-deps.sh
+
+# Step 5. Update libtorch-ffi package with codegen
+
+# Step 6. Update hasktorch package with codegen
+
+# Step 7. Create a PR and Test it
+
+
+
+
