@@ -97,6 +97,23 @@ sed -i -e 's/1.8.0/1.8.1/g' deps/get-deps.sh
 
 ### Step 4-2. Update libtorch-ffi package with codegen
 
+```
+git clone git@github.com:hasktorch/hasktorch.git
+cd hasktorch/deps
+
+# Download pytorch, and generate spec/Declarations.yaml
+./get-deps.sh
+cd ..
+
+# Run codegen
+cabal run codegen-exe
+
+# Compare output-directory of generated codes with source codes.
+diff -r libtorch-ffi/src output/
+
+
+```
+
 ### Step 4-3. Update hasktorch package with codegen
 
 ### Step 4-4. Create a PR and Test it
