@@ -121,6 +121,8 @@ cp  output/Torch/Internal/Managed/Native/*  libtorch-ffi/src/Torch/Internal/Mana
 cp  output/Torch/Functional/Internal.hs hasktorch/src/Torch/Functional/
 ```
 
+When ambiguous C++ overloads and duplicates of mangling using the same characters (e.g. Both IntArrey and Int use 'l'.) causes compilation errors, add the functions of the error in the blacklist of codegen.
+
 ### Step 4-4. Create a PR and Test it
 
 
