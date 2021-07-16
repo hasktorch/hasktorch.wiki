@@ -3,8 +3,12 @@
 hasktorch uses prebuilt libtorch of pytorch.org.
 This document shows how to upgrade libtorch.
 
-Here is the PR when upgrading from libtorch-1.7 to libtorch-1.8.
-https://github.com/hasktorch/hasktorch/pull/531
+These are the PRs when upgrading.
+
+* libtorch-1.8
+  * https://github.com/hasktorch/hasktorch/pull/531
+* libtorch-1.9
+  * https://github.com/hasktorch/hasktorch/pull/585
 
 # How to upgrade
 
